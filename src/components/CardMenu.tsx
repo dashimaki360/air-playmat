@@ -37,34 +37,34 @@ export function CardMenu({
 
     return (
         <div
-            className="w-52 bg-slate-800 border border-slate-600 rounded shadow-lg p-2 text-sm text-white flex flex-col gap-2 max-h-[400px] overflow-y-auto"
+            className="w-full bg-slate-800 border-t border-slate-600 rounded-t-xl shadow-lg p-3 text-sm text-white flex flex-col gap-3 max-h-[60vh] overflow-y-auto"
             onClick={stopProp}
             onPointerDown={stopProp}
         >
-            <div className="border-t border-slate-600 mb-1 pb-1 pt-1 first:border-t-0 first:pt-0">
+            <div className="pb-1">
                 <div className="text-xs text-slate-400 mb-1">ダメージ</div>
                 <div className="flex gap-1 mb-1">
-                    <button onClick={() => onAddDamage(10)} className="flex-1 p-1 bg-slate-700 hover:bg-slate-600 rounded flex items-center justify-center gap-1">
-                        <Plus size={14} /> 10
+                    <button onClick={() => onAddDamage(10)} className="flex-1 p-2.5 bg-slate-700 hover:bg-slate-600 rounded-lg flex items-center justify-center gap-1 text-base">
+                        <Plus size={16} /> 10
                     </button>
-                    <button onClick={() => onAddDamage(-10)} className="flex-1 p-1 bg-slate-700 hover:bg-slate-600 rounded flex items-center justify-center gap-1">
-                        <Minus size={14} /> 10
+                    <button onClick={() => onAddDamage(-10)} className="flex-1 p-2.5 bg-slate-700 hover:bg-slate-600 rounded-lg flex items-center justify-center gap-1 text-base">
+                        <Minus size={16} /> 10
                     </button>
                 </div>
                 <div className="flex gap-1">
-                    <button onClick={() => onAddDamage(50)} className="flex-1 p-1 bg-slate-700 hover:bg-slate-600 rounded flex items-center justify-center gap-1">
-                        <Plus size={14} /> 50
+                    <button onClick={() => onAddDamage(50)} className="flex-1 p-2.5 bg-slate-700 hover:bg-slate-600 rounded-lg flex items-center justify-center gap-1 text-base">
+                        <Plus size={16} /> 50
                     </button>
-                    <button onClick={() => onAddDamage(-50)} className="flex-1 p-1 bg-slate-700 hover:bg-slate-600 rounded flex items-center justify-center gap-1">
-                        <Minus size={14} /> 50
+                    <button onClick={() => onAddDamage(-50)} className="flex-1 p-2.5 bg-slate-700 hover:bg-slate-600 rounded-lg flex items-center justify-center gap-1 text-base">
+                        <Minus size={16} /> 50
                     </button>
                 </div>
             </div>
 
             {area !== 'bench' && (
-                <div className="border-t border-slate-600 my-1 pt-1">
+                <div className="border-t border-slate-600 pt-2">
                     <div className="text-xs text-slate-400 mb-1">状態異常</div>
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                         {[
                             { id: 'poison', icon: Skull, label: 'どく' },
                             { id: 'burn', icon: Flame, label: 'やけど' },
@@ -78,10 +78,11 @@ export function CardMenu({
                                     key={id}
                                     onClick={() => onToggleStatus(id as CardStatusCondition)}
                                     title={label}
-                                    className={`p-1.5 rounded ${isActive ? 'bg-red-500 hover:bg-red-600 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-300'
+                                    className={`p-2.5 rounded-lg flex items-center gap-1 ${isActive ? 'bg-red-500 hover:bg-red-600 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-300'
                                         }`}
                                 >
-                                    <Icon size={14} />
+                                    <Icon size={16} />
+                                    <span className="text-xs">{label}</span>
                                 </button>
                             );
                         })}
@@ -91,38 +92,38 @@ export function CardMenu({
 
             {/* スタック操作 (active/bench のみ) */}
             {(area === 'active' || area === 'bench') && (
-                <div className="border-t border-slate-600 my-1 pt-1">
+                <div className="border-t border-slate-600 pt-2">
                     <div className="text-xs text-slate-400 mb-1">カード操作</div>
 
                     {/* つけたカードを見る */}
                     {attachedCards.length > 0 && (
                         <button
                             onClick={() => setShowAttached(!showAttached)}
-                            className="w-full p-1.5 bg-blue-700 hover:bg-blue-600 rounded flex items-center gap-2 mb-1"
+                            className="w-full p-2.5 bg-blue-700 hover:bg-blue-600 rounded-lg flex items-center gap-2 mb-1"
                         >
-                            <Layers size={14} />
+                            <Layers size={16} />
                             つけたカード ({attachedCards.length})
                         </button>
                     )}
 
                     {/* つけたカード一覧 */}
                     {showAttached && attachedCards.length > 0 && (
-                        <div className="bg-slate-900 rounded p-2 mb-1 flex flex-col gap-1 max-h-[200px] overflow-y-auto">
+                        <div className="bg-slate-900 rounded-lg p-2 mb-1 flex flex-col gap-1.5 max-h-[200px] overflow-y-auto">
                             {attachedCards.map((c) => {
                                 const info = cardLookup?.get(c.cId);
                                 const imgUrl = info?.imageUrl ? resolveCardImageUrl(info.imageUrl) : undefined;
                                 return (
-                                <div key={c.id} className="flex items-center justify-between gap-1 text-xs">
-                                    <div className="flex items-center gap-1 min-w-0 flex-1">
+                                <div key={c.id} className="flex items-center justify-between gap-2 text-sm py-1">
+                                    <div className="flex items-center gap-2 min-w-0 flex-1">
                                         {imgUrl ? (
-                                            <img src={imgUrl} alt="" className="w-6 h-8 rounded object-cover flex-shrink-0" />
+                                            <img src={imgUrl} alt="" className="w-8 h-11 rounded object-cover flex-shrink-0" />
                                         ) : null}
                                         <span className="truncate">{info?.name || 'Card'}</span>
                                     </div>
                                     {onDetachCard && (
                                         <button
                                             onClick={() => onDetachCard(c.id, `${pPrefix}-hand`)}
-                                            className="bg-orange-600 hover:bg-orange-500 text-white px-1.5 py-0.5 rounded text-[10px] flex-shrink-0"
+                                            className="bg-orange-600 hover:bg-orange-500 text-white px-3 py-1.5 rounded-lg text-xs flex-shrink-0"
                                             title="手札に戻す"
                                         >
                                             はがす
@@ -138,9 +139,9 @@ export function CardMenu({
                     {onTrashWithAttachments && (
                         <button
                             onClick={onTrashWithAttachments}
-                            className="w-full p-1.5 bg-red-700 hover:bg-red-600 rounded flex items-center gap-2"
+                            className="w-full p-2.5 bg-red-700 hover:bg-red-600 rounded-lg flex items-center gap-2"
                         >
-                            <Trash2 size={14} />
+                            <Trash2 size={16} />
                             きぜつ
                         </button>
                     )}

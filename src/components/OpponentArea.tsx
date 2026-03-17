@@ -2,8 +2,8 @@ import { CardStack } from './CardStack';
 import type { Card as CardType, AreaId, CardInfo } from '../types/game';
 
 type OpponentAreaProps = {
-    playerId?: string; // 'p1' | 'p2' — デフォルト 'p2'
-    dndPlayerId?: string; // DnD用 'player-1' | 'player-2' — デフォルト 'player-2'
+    playerId?: string;
+    dndPlayerId?: string;
     opponentName: string;
     getCardsByLocation: (loc: string) => CardType[];
     getAttachedCards: (cardId: string) => CardType[];
@@ -37,51 +37,38 @@ export function OpponentArea({
     const opponentActive = getCardsByLocation(`${pid}-active`)[0];
 
     return (
-        <div className="flex flex-col gap-4 p-4 rounded-xl border border-red-900/50 bg-red-950/20">
-            <div className="text-red-400 font-bold mb-2 text-center border-b border-red-900/50 pb-2">
-                {opponentName}
+        <div className="flex flex-col gap-1 p-2 rounded-xl border border-red-900/50 bg-red-950/20">
+            {/* Header: Name + Counts */}
+            <div className="flex justify-between items-center">
+                <span className="text-red-400 font-bold text-sm truncate">{opponentName}</span>
+                <div className="flex gap-1 text-[11px] flex-shrink-0">
+                    <span className="bg-red-900/40 px-1.5 py-0.5 rounded text-red-300">
+                        手札 {getCardsByLocation(`${pid}-hand`).length}
+                    </span>
+                    <span className="bg-indigo-900/40 px-1.5 py-0.5 rounded text-indigo-300">
+                        サイド {getCardsByLocation(`${pid}-prize`).length}
+                    </span>
+                    <span className="bg-red-900/40 px-1.5 py-0.5 rounded text-white font-bold">
+                        山札 {getCardsByLocation(`${pid}-deck`).length}
+                    </span>
+                    <span className="bg-slate-700/50 px-1.5 py-0.5 rounded text-slate-400">
+                        トラ {getCardsByLocation(`${pid}-trash`).length}
+                    </span>
+                </div>
             </div>
 
-            {/* Opponent Hand (Hidden usually, roughly showing count) */}
-            <div className="flex justify-center gap-1 mb-2 opacity-60">
-                <div className="text-xs text-red-300">Hand: {getCardsByLocation(`${pid}-hand`).length}</div>
-            </div>
-
-            <div className="grid grid-cols-[1fr_2fr_1fr] gap-4">
-                {/* Opponent Deck & Trash (Left side from our perspective) */}
-                <div className="flex flex-col gap-2 items-center justify-center opacity-80 min-h-[140px] border border-red-900/30 rounded-lg p-2 bg-red-950/30">
-                    <div className="text-[10px] text-red-400 uppercase">Prize / Trash</div>
-                    <div className="flex gap-2">
-                        <div className="w-16 h-24 rounded border border-red-800 bg-red-900/50 flex items-center justify-center text-xs">P: {getCardsByLocation(`${pid}-prize`).length}</div>
-                        <div className="w-16 h-24 rounded border border-red-800 bg-slate-800/50 flex items-center justify-center text-xs text-slate-400">T: {getCardsByLocation(`${pid}-trash`).length}</div>
+            {/* Active + Bench (scrollable row) */}
+            <div className="flex gap-2 overflow-x-auto pb-1 items-end">
+                {opponentActive && (
+                    <div className="flex-shrink-0 border-r border-red-800/50 pr-2">
+                        {renderCardStack(opponentActive, 'active')}
                     </div>
-                </div>
-
-                {/* Opponent Active & Bench */}
-                <div className="flex flex-col gap-4 items-center">
-                    <div className="flex justify-center gap-2 min-h-[120px] opacity-80">
-                        {getCardsByLocation(`${pid}-bench`).map((c, i) => (
-                            <div key={c.id} className="transform scale-75 origin-top">
-                                {renderCardStack(c, 'bench', i)}
-                            </div>
-                        ))}
+                )}
+                {getCardsByLocation(`${pid}-bench`).map((c, i) => (
+                    <div key={c.id} className="flex-shrink-0 opacity-80">
+                        {renderCardStack(c, 'bench', i)}
                     </div>
-                    <div className="flex justify-center min-h-[140px]">
-                        {opponentActive && (
-                            <div className="transform scale-90 origin-bottom">
-                                {renderCardStack(opponentActive, 'active')}
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Opponent Deck (Right side) */}
-                <div className="flex flex-col gap-2 items-center justify-center opacity-80 min-h-[140px] border border-red-900/30 rounded-lg p-2 bg-red-950/30">
-                    <div className="text-[10px] text-red-400 uppercase">Deck</div>
-                    <div className="w-16 h-24 rounded border border-red-800 bg-red-900/50 flex items-center justify-center text-xs font-bold text-white">
-                        {getCardsByLocation(`${pid}-deck`).length}
-                    </div>
-                </div>
+                ))}
             </div>
         </div>
     );

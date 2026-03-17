@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useDraggable } from '@dnd-kit/core';
 import type { Card as CardType, AreaId, DraggableItemData, CardStatusCondition, CardInfo } from '../types/game';
@@ -38,8 +38,6 @@ interface CardProps {
 
 export function Card({ card, area, playerId, index, onUpdateStatus, cardLookup, isAttached = false, attachedCount = 0, attachedCards, onDetachCard, onTrashWithAttachments, stackBaseCardId }: CardProps) {
     const [menuOpen, setMenuOpen] = useState(false);
-    const [menuPos, setMenuPos] = useState({ top: 0, left: 0 });
-    const cardRef = useRef<HTMLDivElement>(null);
 
     const cardInfo = cardLookup?.get(card.cId);
     const imageUrl = cardInfo?.imageUrl ? resolveCardImageUrl(cardInfo.imageUrl) : undefined;
@@ -57,7 +55,7 @@ export function Card({ card, area, playerId, index, onUpdateStatus, cardLookup, 
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
         id: card.id,
         data: draggableData,
-        disabled: isAttached, // 付属カードはドラッグ不可
+        disabled: isAttached,
     });
 
     const style = transform
@@ -87,22 +85,15 @@ export function Card({ card, area, playerId, index, onUpdateStatus, cardLookup, 
     return (
         <div className="relative inline-block touch-none" style={style}>
             <div
-                ref={(el) => {
-                    setNodeRef(el);
-                    (cardRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
-                }}
+                ref={setNodeRef}
                 {...listeners}
                 {...attributes}
-                className={`w-20 h-28 sm:w-24 sm:h-32 md:w-32 md:h-44 rounded-lg shadow-md border-2 overflow-hidden bg-slate-200 cursor-grab active:cursor-grabbing flex flex-col justify-between relative
+                className={`w-20 h-28 sm:w-24 sm:h-32 rounded-lg shadow-md border-2 overflow-hidden bg-slate-200 cursor-grab active:cursor-grabbing flex flex-col justify-between relative
           ${isDragging ? 'opacity-50 ring-4 ring-blue-500 border-blue-500' : 'border-slate-800'}
           ${!card.f ? 'bg-gradient-to-br from-blue-700 to-indigo-900 border-blue-400' : ''}`}
                 onClick={(e) => {
                     e.stopPropagation();
                     if (!isAttached) {
-                        if (!menuOpen && cardRef.current) {
-                            const rect = cardRef.current.getBoundingClientRect();
-                            setMenuPos({ top: rect.top, left: rect.right + 8 });
-                        }
                         setMenuOpen(!menuOpen);
                     }
                 }}
@@ -158,8 +149,9 @@ export function Card({ card, area, playerId, index, onUpdateStatus, cardLookup, 
                 )}
             </div>
 
+            {/* CardMenu: bottom sheet */}
             {menuOpen && (area === 'active' || area === 'bench') && createPortal(
-                <div style={{ position: 'fixed', top: menuPos.top, left: menuPos.left, zIndex: 9999 }}>
+                <div className="fixed inset-x-0 bottom-0 z-[9999]">
                     <CardMenu
                         area={area}
                         playerId={playerId}
@@ -176,7 +168,7 @@ export function Card({ card, area, playerId, index, onUpdateStatus, cardLookup, 
             )}
             {menuOpen && createPortal(
                 <div
-                    className="fixed inset-0 bg-transparent"
+                    className="fixed inset-0 bg-black/30"
                     style={{ zIndex: 9998 }}
                     onClick={(e) => {
                         e.stopPropagation();

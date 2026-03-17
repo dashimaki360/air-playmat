@@ -85,13 +85,13 @@ export function Board({ deckCards, perspective = 'p1', firebaseSync, roomId, onR
             onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
         >
-            <div className="bg-slate-900 text-slate-100 p-2 md:p-6 w-full max-w-7xl mx-auto flex flex-col gap-4 overflow-x-hidden">
+            <div className="bg-slate-900 text-slate-100 p-2 w-full mx-auto flex flex-col gap-2 overflow-x-hidden">
                 {/* Header */}
-                <div className="flex justify-between items-center py-2 px-4 bg-slate-800 rounded-lg shadow-sm border border-slate-700">
-                    <h1 className="font-bold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
+                <div className="flex flex-wrap justify-between items-center gap-2 py-2 px-2 bg-slate-800 rounded-lg shadow-sm border border-slate-700">
+                    <h1 className="font-bold text-lg tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
                         air-playmat
                     </h1>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                         <button
                             onClick={() => {
                                 if (window.confirm('自分の盤面をリセットしますか？\nすべてのカードを回収し、シャッフルして配り直します。')) {
@@ -142,12 +142,12 @@ export function Board({ deckCards, perspective = 'p1', firebaseSync, roomId, onR
             </div>
 
             {/* Game Log Panel */}
-            <div className="w-full max-w-7xl mx-auto px-2 md:px-6">
+            <div className="w-full mx-auto px-2">
                 <GameLog logs={logs} isOpen={isLogOpen} onToggle={() => setIsLogOpen(prev => !prev)} />
             </div>
 
             {/* Debug Console */}
-            <div className="w-full max-w-7xl mx-auto mt-4 mb-4 px-2 md:px-6">
+            <div className="w-full mx-auto mt-2 mb-2 px-2">
                 <button
                     onClick={() => setShowDebug(!showDebug)}
                     className="text-xs text-slate-400 bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded border border-slate-700 transition"

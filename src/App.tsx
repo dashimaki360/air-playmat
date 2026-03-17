@@ -108,7 +108,7 @@ function App() {
       <div className="flex border-b border-slate-700 bg-slate-800">
         <button
           onClick={() => setActiveTab('deck')}
-          className={`px-6 py-3 text-sm font-medium transition-colors ${
+          className={`px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'deck'
               ? 'text-blue-400 border-b-2 border-blue-400 bg-slate-900/50'
               : 'text-slate-400 hover:text-slate-200'
@@ -118,7 +118,7 @@ function App() {
         </button>
         <button
           onClick={() => setActiveTab('battle')}
-          className={`px-6 py-3 text-sm font-medium transition-colors ${
+          className={`px-4 py-3 text-sm font-medium transition-colors ${
             activeTab === 'battle'
               ? 'text-blue-400 border-b-2 border-blue-400 bg-slate-900/50'
               : 'text-slate-400 hover:text-slate-200'
@@ -152,13 +152,13 @@ function App() {
               <div className="flex flex-col gap-4">
                 <button
                   onClick={() => setBattleMode('local')}
-                  className="px-8 py-3 rounded font-medium bg-blue-600 hover:bg-blue-700 text-white"
+                  className="w-full px-6 py-3 rounded font-medium bg-blue-600 hover:bg-blue-700 text-white"
                 >
                   ローカル対戦
                 </button>
                 <button
                   onClick={() => setBattleMode('online')}
-                  className="px-8 py-3 rounded font-medium bg-green-600 hover:bg-green-700 text-white"
+                  className="w-full px-6 py-3 rounded font-medium bg-green-600 hover:bg-green-700 text-white"
                 >
                   オンライン対戦
                 </button>

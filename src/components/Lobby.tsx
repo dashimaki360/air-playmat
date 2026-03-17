@@ -61,7 +61,7 @@ export function Lobby({
                     あなたは <span className="text-blue-400 font-bold">{isP1 ? 'P1（作成者）' : 'P2（参加者）'}</span>
                 </p>
 
-                <div className="flex gap-8 mt-4">
+                <div className="grid grid-cols-2 gap-3 mt-4">
                     <div className={`p-4 rounded-lg border ${p1Ready ? 'border-green-500 bg-green-500/10' : 'border-slate-600 bg-slate-800'}`}>
                         <div className="text-sm text-slate-400">P1</div>
                         <div className="font-bold">{rd?.p1?.n ?? '---'}</div>

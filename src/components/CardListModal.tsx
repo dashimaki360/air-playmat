@@ -23,7 +23,7 @@ export function CardListModal({ title, cards, onClose, actions = [], footerMessa
                 className="absolute inset-0"
                 onClick={onClose}
             />
-            <div className="relative bg-slate-800 border-2 border-slate-600 rounded-xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+            <div className="relative bg-slate-800 border-2 border-slate-600 rounded-xl w-full max-h-[90vh] flex flex-col shadow-2xl">
                 <div className="flex justify-between items-center p-4 border-b border-slate-700 bg-slate-900/50 rounded-t-xl">
                     <h2 className="text-xl font-bold">
                         {title} ({cards.length}枚)
@@ -40,7 +40,7 @@ export function CardListModal({ title, cards, onClose, actions = [], footerMessa
                     {cards.length === 0 ? (
                         <div className="text-sm text-slate-500 text-center py-8">カードがありません</div>
                     ) : (
-                        <div className="flex flex-wrap gap-3 justify-center">
+                        <div className="grid grid-cols-3 gap-2 justify-items-center">
                             {cards.map(c => (
                                 <div key={c.id} className="flex flex-col items-center gap-1">
                                     <CardComponent
@@ -56,7 +56,7 @@ export function CardListModal({ title, cards, onClose, actions = [], footerMessa
                                                 <button
                                                     key={action.label}
                                                     onClick={() => action.onClick(c.id)}
-                                                    className="text-[10px] px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded border border-slate-500 transition-colors"
+                                                    className="text-xs px-2 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded border border-slate-500 transition-colors"
                                                 >
                                                     {action.label}
                                                 </button>

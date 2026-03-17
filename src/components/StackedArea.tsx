@@ -18,10 +18,10 @@ export function StackedArea({ cards, area, playerId, onUpdateStatus, cardLookup 
         <div className="relative flex items-center justify-center pt-2 pl-2">
             {/* Visual stack depth */}
             {cards.length > 2 && (
-                <div className="absolute top-4 left-4 w-20 h-28 sm:w-24 sm:h-32 md:w-32 md:h-44 rounded-lg shadow-sm border-2 border-slate-800 bg-gradient-to-br from-blue-700 to-indigo-900 pointer-events-none z-0"></div>
+                <div className="absolute top-4 left-4 w-20 h-28 sm:w-24 sm:h-32rounded-lg shadow-sm border-2 border-slate-800 bg-gradient-to-br from-blue-700 to-indigo-900 pointer-events-none z-0"></div>
             )}
             {cards.length > 1 && (
-                <div className="absolute top-3 left-3 w-20 h-28 sm:w-24 sm:h-32 md:w-32 md:h-44 rounded-lg shadow-sm border-2 border-slate-800 bg-gradient-to-br from-blue-700 to-indigo-900 pointer-events-none z-0"></div>
+                <div className="absolute top-3 left-3 w-20 h-28 sm:w-24 sm:h-32rounded-lg shadow-sm border-2 border-slate-800 bg-gradient-to-br from-blue-700 to-indigo-900 pointer-events-none z-0"></div>
             )}
 
             <div className="relative z-10">
