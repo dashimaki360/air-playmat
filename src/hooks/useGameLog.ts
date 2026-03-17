@@ -11,6 +11,7 @@ export type GameLogAction =
     | 'damage'
     | 'status'
     | 'return'
+    | 'reset'
     | 'system';
 
 export type GameLogEntry = {
